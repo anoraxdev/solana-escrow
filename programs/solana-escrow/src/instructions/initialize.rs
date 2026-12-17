@@ -1,6 +1,9 @@
 use anchor_lang::prelude::*;
 
-use crate::{constants::ESCROW_SEED, state::Escrow};
+use crate::{
+    constants::{ESCROW_SEED, STATUS_INITIALIZED},
+    state::Escrow,
+};
 
 #[derive(Accounts)]
 #[instruction(offer_id: u64)]
@@ -40,7 +43,7 @@ pub fn handle_initialize(
     escrow.sol_amount = sol_amount;
     escrow.usdc_amount = usdc_amount;
     escrow.bump = ctx.bumps.escrow;
-    escrow.status = 0;
+    escrow.status = STATUS_INITIALIZED;
 
     msg!("Escrow offer initialized");
 
