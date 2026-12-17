@@ -1,7 +1,7 @@
 use anchor_lang::prelude::*;
 
 use crate::{
-    constants::ESCROW_SEED,
+    constants::{ESCROW_SEED, STATUS_INITIALIZED, STATUS_FUNDED},
     error::EscrowError,
     state::Escrow,
 };
@@ -30,7 +30,7 @@ pub fn handle_deposit_sol(ctx: Context<DepositSol>) -> Result<()> {
     let escrow = &mut ctx.accounts.escrow;
 
     require!(
-        escrow.status == 0,
+        escrow.status == STATUS_INITIALIZED,
         EscrowError::InvalidStatus
     );
 
@@ -49,7 +49,7 @@ pub fn handle_deposit_sol(ctx: Context<DepositSol>) -> Result<()> {
         escrow.sol_amount,
     )?;
 
-    escrow.status = 1;
+    escrow.status = STATUS_FUNDED;
 
     msg!("SOL deposited into escrow");
 

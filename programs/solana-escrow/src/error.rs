@@ -7,4 +7,13 @@ pub enum EscrowError {
 
     #[msg("Invalid escrow status")]
     InvalidStatus,
+
+    #[msg("Offer has already been accepted")]
+    OfferAlreadyAccepted,
+
+    #[msg("Invalid USDC mint")]
+    InvalidUsdcMint,
+
+    #[msg("Insufficient SOL balance in escrow")]
+    InsufficientEscrowBalance,
 }
